@@ -84,3 +84,16 @@ if (form) form.addEventListener('submit', (e) => {
   form.classList.add('is-sent');
   const ok = form.nextElementSibling; if (ok) { ok.focus?.(); ok.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
 });
+
+// hero words clear the white edge of the folded leaves on the left of the film (Ryan 6 Dec: "the edges of Yours and Let are right in the white seam"):
+// where that edge would run under or touch the words, the words start to the right of it. SEAM = its right edge as a share of the film's width, doors open (read off the poster).
+const heroSec = document.querySelector('.hero--film2');
+if (heroSec) {
+  const media = heroSec.querySelector('.hero__media'), pic = media && media.querySelector('video, img'), h1 = heroSec.querySelector('h1');
+  const SEAM = 0.123, FILM = 16 / 9, GAP = 28;
+  const clear = () => { if (!pic || !h1) return; heroSec.style.setProperty('--hero-shift', '0px');
+    const r = media.getBoundingClientRect(), W = Math.max(r.width, r.height * FILM), ox = parseFloat(getComputedStyle(pic).objectPosition); 
+    const seam = r.left + (r.width - W) * (isNaN(ox) ? 50 : ox) / 100 + SEAM * W, d = seam + GAP - h1.getBoundingClientRect().left;
+    heroSec.style.setProperty('--hero-shift', (seam > 0 && d > 0 && d < 240 ? Math.round(d) : 0) + 'px'); };
+  clear(); addEventListener('resize', clear);
+}
