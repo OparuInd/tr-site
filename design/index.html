@@ -1367,14 +1367,16 @@ window.flowTop=function(v){ if(v==="arched"){ S.situations.arched_top=S.situatio
 window.flowRise=function(v){ const n=Math.max(2,Math.min(60,parseFloat(v)||12)); if(sit("arched_top")){ sit("arched_top").fields.rise=String(n); moreDraw(); re3d(); } };
 window.flowSide=function(v){ v="none"; if(v==="none") delete S.situations.sidelites; else S.situations.sidelites={fields:Object.assign({},(sit("sidelites")||{}).fields,{side:v})}; moreDraw(); };
 window.flowMatch=function(v){ delete S.situations.entry_door; delete S.situations.pivot_single; if(v==="entry") S.situations.entry_door={fields:{}}; if(v==="pivot") S.situations.pivot_single={fields:{}}; moreDraw(); };
-/* custom glass (Ryan 22 Nov): insulated · low-e · frosted · laminated - any mix, only when the door has glass. Rides as the glass_special situation the office already reads. */
-const GOPTS=[["insulated","Insulated"],["lowe","Low-E"],["frosted","Frosted"],["laminated","Laminated"]];
-const gSel=()=>Array.isArray(S.glass_opts)?S.glass_opts:[];
+/* glass (Ryan 6 Dec: "3/16 tempered is the standard, then insulated ... low-e is rarest ... frosted is an add-on to tempered or insulated"): ONE glass type, and Frosted as a + add on tempered or insulated only. Was four free toggles (22 Nov), all four could be on at once. Rides as glass_opts (tempered = nothing) + the glass_special situation the office already reads. */
+const GTYPES=[["","3/16″ Tempered"],["insulated","Insulated"],["lowe","Low-E"]], GOPTS=[["insulated","Insulated"],["lowe","Low-E"],["frosted","Frosted"]];
+const gSel=()=>{ const a=Array.isArray(S.glass_opts)?S.glass_opts:[], t=a.includes("lowe")?"lowe":a.includes("insulated")?"insulated":""; return (t?[t]:[]).concat(a.includes("frosted")&&t!=="lowe"?["frosted"]:[]); };
+const gType=()=>gSel().find(k=>k!=="frosted")||"";
 const gNames=()=>GOPTS.filter(o=>gSel().includes(o[0])).map(o=>o[1]);
 function goptDraw(){ const h=$("fgopt"); if(!h) return; const has=$("fglass")&&$("fglass").style.display!=="none"&&S.glass&&S.glass!=="none"; h.style.display=has?"":"none"; if(!has) return;
-  h.querySelector(".fl b").textContent=gNames().join(" · ")||"Standard";
-  h.querySelector(".fb").innerHTML='<div class="t24">'+GOPTS.map(([k,t])=>'<button type="button" class="'+(gSel().includes(k)?"on":"")+'" onclick="flowGopt(\''+k+'\')">'+t+'</button>').join("")+'</div>'; }
-window.flowGopt=function(k){ const a=gSel().slice(), i=a.indexOf(k); if(i<0) a.push(k); else a.splice(i,1); S.glass_opts=a;
+  const t=gType(), fr=gSel().includes("frosted");
+  h.querySelector(".fl b").textContent=(GTYPES.find(o=>o[0]===t)||GTYPES[0])[1]+(fr?" · Frosted":"");
+  h.querySelector(".fb").innerHTML='<div class="t24">'+GTYPES.map(([k,n])=>'<button type="button" class="'+(k===t?"on":"")+'" onclick="flowGopt(\''+k+'\')">'+n+'</button>').join("")+'</div>'+(t!=="lowe"?'<div class="t24" style="margin-top:8px"><button type="button" class="'+(fr?"on":"")+'" onclick="flowGopt(\'frosted\')">'+(fr?"✓ ":"+ ")+'Frosted</button></div>':""); }
+window.flowGopt=function(k){ const t=gType(), fr=gSel().includes("frosted"); const a=k==="frosted"?(t?[t]:[]).concat(fr||t==="lowe"?[]:["frosted"]):(k?[k]:[]).concat(fr&&k!=="lowe"?["frosted"]:[]); S.glass_opts=a;
   if(a.length) S.situations.glass_special={fields:{glass:gNames().join(", ")}}; else delete S.situations.glass_special;
   goptDraw(); if($("viz3d")&&$("viz3d").style.display!=="none") mvShow(); };
 const isSunk=()=>!!S.situations.sunken_threshold;
