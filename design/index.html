@@ -789,7 +789,7 @@ function draw(){
   S.rs_face=+$("r_rs").value||5;
   S.bar_w=+$("r_bar").value||1.5;
   S.grid=$("r_grid").dataset.v||"sdl";
-  S.vg_n=+$("r_vg").value||0;
+  S.vg_n=Math.max(1,Math.round(+$("r_vg").value||3));   /* 5 Dec: the number of V-grooves is always a number - the picture, the record and the shop read the same one */
   S.vg_dir=$("r_vgdir").dataset.v||"h";
   S.shk_fr=+$("r_shkfr").value||2.5;
   S.glass_h=+$("r_gh").value||0;
@@ -1269,7 +1269,7 @@ function setup(){
   s3.querySelector(".eyebrow").textContent="Size & details"; s4.querySelector(".eyebrow").textContent="Color & hardware"; $("step5").querySelector(".eyebrow").textContent="Set the scene";
   mk(s3,"fcfg","Fold"); $("fcfg").querySelector(".fb").appendChild($("cfgs"));
   mk(s3,"fmd","Entry door · in the fold"); $("fmd").appendChild($("grpMan")); mk(s3,"flock","Locking");
-  mk(s3,"ft24","Heated / cooled garage · premium"); mk(s3,"fthr","Threshold"); mk(s3,"fown","Your cladding"); mk(s3,"ftop","Opening top"); mk(s3,"fglass","Glass"); mk(s3,"fgh","Glass height"); mk(s3,"fgopt","Glass options"); mk(s3,"fpanel","Panel"); mk(s3,"fstile","Panel stiles"); mk(s3,"fclad","Cladding"); mk(s3,"fside","Sidelites"); mk(s3,"fmatch","Matching entry door");
+  mk(s3,"ft24","Heated / cooled garage · premium"); mk(s3,"fthr","Threshold"); mk(s3,"fown","Your cladding"); mk(s3,"ftop","Opening top"); mk(s3,"fglass","Glass"); mk(s3,"fgh","Glass height"); mk(s3,"fgopt","Glass options"); mk(s3,"fpanel","Panel"); mk(s3,"fvg","V-grooves"); mk(s3,"fstile","Panel stiles"); mk(s3,"fclad","Cladding"); mk(s3,"fside","Sidelites"); mk(s3,"fmatch","Matching entry door");
   mk(s4,"fwood","Wood species"); mk(s4,"fhw","Hardware"); mk(s4,"fcas","Add to quote · color-matched casing");
   $("step7").insertBefore($("p5"),$("step7").querySelector("#p6")); mk($("step7"),"fdel","Delivery",$("p5")); mk($("step7"),"finst","Install",$("p5")); mk($("step7"),"frush","Rush",$("p5")); mk($("step7"),"fhdr","Existing header",$("p5")); mk($("step7"),"fpho","Site photos",$("p5"));
 }
@@ -1390,6 +1390,12 @@ window.__lowSync=function(){ if((FAMS.find(x=>x.k===S.family)||{}).base==="carri
 function stileDraw(){ const h=$("fstile"); if(!h) return; h.style.display=stileOn()?"":"none"; if(!stileOn()) return; const c=stileCur(); h.querySelector(".fl b").textContent=STILES[c];
   h.querySelector(".fb").innerHTML='<div class="t24">'+STILES.map((t,i)=>'<button type="button" class="'+(i===c?"on":"")+'" onclick="flowStile('+i+')">'+t+'</button>').join("")+'</div>'; }
 window.flowStile=function(i){ S.stiles=i; draw(); stileDraw(); render(); if($("viz3d")&&$("viz3d").style.display!=="none") mvShow(); };
+/* V-GROOVES (Ryan 5 Dec: "it should be an adjustable value as far as # of grooves always, it needs to be recorded to the customer file"): the count per panel, on a V-groove panel - the engine's vg_n, in the spec as vgrooves.count */
+const vgOn=()=>{ const fb=(FAMS.find(f=>f.k===S.family)||{}).base; return S.panel_style==="vgroove"&&fb!=="tb"&&fb!=="tbclad"; };
+function vgDraw(){ const h=$("fvg"); if(!h) return; const on=vgOn(); h.style.display=on?"":"none"; if(!on) return; h.querySelector(".fl b").textContent=String(S.vg_n);
+  const fb=h.querySelector(".fb"); if(fb.querySelector("input")&&fb.querySelector("input")===document.activeElement) return;
+  fb.innerHTML='<div class="t24"><label class="ghin" style="margin-left:0"><input type="number" min="1" step="1" inputmode="numeric" value="'+S.vg_n+'" oninput="flowVG(this.value,1)" onchange="flowVG(this.value)"><span>per panel</span></label></div>'; }
+window.flowVG=function(v,typing){ if(typing&&!(+v>=1)) return; $("r_vg").value=Math.max(1,Math.round(+v||3)); draw(); if(!typing){ const i=$("fvg").querySelector("input"); if(i) i.blur(); } vgDraw(); if(!typing) render(); clearTimeout(window.__vgT); window.__vgT=setTimeout(()=>{ if($("viz3d")&&$("viz3d").style.display!=="none") mvShow(); },typing?500:0); };
 /* glass height back in the flow (Ryan 23 Nov): Standard = the engine's own rule (square lites), or a daylight height in inches (the engine's glass_h, already in the spec as glass_h_in) */
 const ghTxt=v=>String(+(+v).toFixed(2))+"″";
 function ghDraw(){ const h=$("fgh"); if(!h) return; const on=S.glass&&S.glass!=="none"; h.style.display=on?"":"none"; if(!on) return; const v=+S.glass_h||0; h.querySelector(".fl b").textContent=v>0?ghTxt(v):"Standard";
@@ -1438,7 +1444,7 @@ let raf=0;
 function render(){ if(raf) return; raf=1; Promise.resolve().then(()=>{ raf=0; try{
   if(STEP===3){ cfgCards(); mdDraw(); t24Draw(); thrDraw(); const fam=FAMS.find(f=>f.k===S.family)||{};
     sect("glass","fglass"); const slab=fam.base==="tb"||fam.base==="tbclad";
-    if(slab){ $("fpanel").style.display="none"; } else sect("panel","fpanel"); stileDraw(); ghDraw();
+    if(slab){ $("fpanel").style.display="none"; } else sect("panel","fpanel"); stileDraw(); vgDraw(); ghDraw();
     if(fam.base==="tbclad") sect("cladding","fclad"); else $("fclad").style.display="none";  goptDraw(); moreDraw(); }
   if(STEP===4){ swatches(); woodDraw(); sect("hardware","fhw",/^(no man door|man door)/i); casDraw(); }
  }catch(e){ console.warn("flow render",e); } }); }
@@ -1462,7 +1468,7 @@ function onLabel(k,skip){ const keep=LOOK, ts=tileSvg; let out=""; LOOK=k; windo
 function dSame(d){ try{ if(S.stiles!=null&&/three panels/.test(d.n||"")&&S.stiles!==2) return false; return Object.entries(d.o||{}).every(([k,v])=>S[k]===undefined||String(S[k])===String(v)); }catch(e){ return true; } }
 function picks(){ const fam=FAMS.find(f=>f.k===S.family)||{}, d=S.design&&designBy(S.design), fo=finBy(S.finish_out), fi=finBy(S.finish_in), slab=fam.base==="tb"||fam.base==="tbclad", R=[];
   R.push(["Door",3,[["Style",(d&&dSame(d)&&(d.n||d.name))||(fam.base==="rs"?"5″ Rail and Stile · customer spec · "+(fo.type==="stain"?"stained":"painted"):(fam.base==="carriage"&&S.glass!=="none"?(S.arch==="door"?"One arc per door":"One arc across the opening"):fam.n))||""],["Opening",(ftin(S.width_in)+" wide × "+ftin(S.height_in)+" high").replace(/\s+/g," ")],[isPair()?"Doors":"Fold",isPair()?PAIRTXT:S.doors+" doors · "+String(S.split).replace(/(\d+)L(\d+)R/,"$1 left, $2 right").replace(/^(\d+)L$/,"$1 left").replace(/^(\d+)R$/,"$1 right")],["Drive",S.motorized?"Automated":"Manual"],
-    ["Entry door in the fold",S.mandoor?"Door "+S.mandoor.door+" · hinged "+(S.mandoor.hinge==="R"?"right":"left"):(looseLeaves(S.split).length&&!isPair()?"None":"")],["Locking",isPair()?lockTxt():""],["Your cladding",ownClad()?([S.own_type||"",S.own_wt?S.own_wt+" lb / sq ft":""].filter(Boolean).join(" · ")||"Not said yet"):""],["Dimensioned profile",ownClad()&&PROF.length?String(PROF.length):""],["Heated / cooled",isT24()?"Yes · Title 24 · premium":"No"],["Threshold",isT24()?THR24[isDO()?1:0]:(isSunk()?"Sunken · ¼″ proud":"On the slab")],["Opening top",sit("arched_top")?"Arched · "+((sit("arched_top").fields||{}).rise||"12")+"″ rise · carriage pair, swings out":""],["Glass",onLabel("glass")],["Glass height",(S.glass&&S.glass!=="none"&&S.glass_h>0)?ghTxt(S.glass_h):""],["Glass options",(S.glass&&S.glass!=="none")?gNames().join(" · "):""],["Panel",slab?"":onLabel("panel")],["Panel stiles",stileOn()?STILES[stileCur()]:""],["Cladding",fam.base==="tbclad"?onLabel("cladding"):""],["Sidelites",sit("sidelites")?(SIDES.find(o=>o[0]===sideCur())||[])[1]:""],["Matching entry door",matchCur()==="none"?"":(MATCH.find(o=>o[0]===matchCur())||[])[1]]]]);
+    ["Entry door in the fold",S.mandoor?"Door "+S.mandoor.door+" · hinged "+(S.mandoor.hinge==="R"?"right":"left"):(looseLeaves(S.split).length&&!isPair()?"None":"")],["Locking",isPair()?lockTxt():""],["Your cladding",ownClad()?([S.own_type||"",S.own_wt?S.own_wt+" lb / sq ft":""].filter(Boolean).join(" · ")||"Not said yet"):""],["Dimensioned profile",ownClad()&&PROF.length?String(PROF.length):""],["Heated / cooled",isT24()?"Yes · Title 24 · premium":"No"],["Threshold",isT24()?THR24[isDO()?1:0]:(isSunk()?"Sunken · ¼″ proud":"On the slab")],["Opening top",sit("arched_top")?"Arched · "+((sit("arched_top").fields||{}).rise||"12")+"″ rise · carriage pair, swings out":""],["Glass",onLabel("glass")],["Glass height",(S.glass&&S.glass!=="none"&&S.glass_h>0)?ghTxt(S.glass_h):""],["Glass options",(S.glass&&S.glass!=="none")?gNames().join(" · "):""],["Panel",slab?"":onLabel("panel")],["V-grooves",(!slab&&S.panel_style==="vgroove")?String(S.vg_n)+" per panel":""],["Panel stiles",stileOn()?STILES[stileCur()]:""],["Cladding",fam.base==="tbclad"?onLabel("cladding"):""],["Sidelites",sit("sidelites")?(SIDES.find(o=>o[0]===sideCur())||[])[1]:""],["Matching entry door",matchCur()==="none"?"":(MATCH.find(o=>o[0]===matchCur())||[])[1]]]]);
   R.push(["Color & hardware",4,[["Outside",fo.n],["Inside",fi.n],["Wood species",woodOn()?(S.species||""):""],["Hardware",onLabel("hardware",/^(no man door|man door)/i)],["Casing",casCur()==="none"||isOOS()?"":(CASE.find(o=>o[0]===casCur())||[])[1]+" · color matched · add-on"]]]);
   if(delCur()||instCur()) R.push(["Delivery & install",7,[["Delivery",delCur()?(DELIV.find(o=>o[0]===delCur())||[])[1]+(DELB[delCur()]?" · "+DELB[delCur()]:"")+(isOOS()&&S.ship_state&&S.ship_state!=="CA"?" · "+S.ship_state:""):""],["Install",instCur()?(INST.find(o=>o[0]===instCur())||[])[1]:""]]]);
   if(S.rush) R.push(["Timing",7,[["Rush",S.need_by?"Need by "+S.need_by:"Yes"]]]);
@@ -1697,5 +1703,21 @@ html .famcol .job:after{content:"";position:absolute;inset:0;background:linear-g
 html .famnav{display:none}
 html .eyebrow{display:none}
 </style>
+<style id="scenepanel">/* 5 Dec - the Set the scene column beside the picture was light text on the page's own ground: unreadable in the light theme */#mvside{background:#1a1714;padding:10px 12px;box-sizing:border-box}</style>
+<style id="office">html.office #steps button:nth-child(5){display:none!important}html.office footer{display:none!important}html.office main{padding-top:14px!important}</style>
+<script id="officejs">
+/* 5 Dec - THE OFFICE FRONT. TR 2.0 Concept 9.0 shows THIS page as its design front (framed, ?office=1): the same range, pictures, flow and picks as the website,
+   because it is the website's own page. Nothing is sent from here - past Set the scene the door (conceptSpec, the scene, the picture) is handed to the Concept,
+   which carries on with details, costing and save. Outside a frame, or without ?office=1, this block does nothing. */
+(function(){ let off=false; try{ off=window.parent!==window&&new URLSearchParams(location.search).get("office")==="1"; }catch(e){}
+  if(!off) return; document.documentElement.classList.add("embed","office");
+  const post=m=>{ try{ window.parent.postMessage(Object.assign({tr:"builder"},m),"*"); }catch(e){} };
+  const hand=()=>{ let spec=null, scene=[], shot=""; try{ spec=conceptSpec(); if(spec&&spec.spec&&typeof spec.spec==="object") spec=spec.spec; }catch(e){} try{ scene=TR3D.scene(); }catch(e){}
+    try{ const E=window.TR3D&&TR3D._E; if(E&&E.r&&$("viz3d")&&$("viz3d").offsetParent) shot=TR3D.shot()||""; }catch(e){}
+    post({what:"spec",spec:JSON.parse(JSON.stringify(spec||{})),design:S.design||null,scene,shot}); };
+  const _ss=stepShow; window.stepShow=stepShow=function(n){ if(n===7||n===6){ hand(); return; } _ss.apply(this,arguments); try{ if(STEP===5) $("snext").textContent="To the concept \u2192"; }catch(e){} post({what:"step",step:STEP}); };
+  post({what:"ready"});
+})();
+</script>
 </body>
 </html>
