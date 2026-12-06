@@ -164,7 +164,7 @@ footer{color:var(--mfg);font-family:var(--mono);font-size:11px;letter-spacing:.1
 .tile .tn{padding:9px 11px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}.tile .tn span{display:block;color:var(--mfg);font-size:10px;margin-top:2px}
 
 </style>
-<style>html.embed header.nav{display:none!important}</style><script>if(self!==top)document.documentElement.classList.add("embed")</script><style id="stage3d">
+<script>(function(){try{var t=localStorage.getItem("tr-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();</script><link rel="stylesheet" href="../fonts/fonts.css"><style>@view-transition{navigation:auto}html{background:#f4f0e9}html[data-theme="dark"]{background:#17140f}</style><style>html.embed header.nav{display:none!important}</style><style>/* 25 Nov (Ryan): sidelites off - rare, and drawn on few of the doors */#fside{display:none!important}</style><script>if(self!==top)document.documentElement.classList.add("embed")</script><style id="stage3d">
 /* 21 Nov — the live 3D stage: steps 2–5 show the customer's own door in 3D, beside the picks (desktop) or pinned above them (phone) */
 #stagebox{display:none}
 body.staged #stagebox{display:block}
@@ -212,17 +212,17 @@ body.staged.st5 main>#stepnav{grid-column:1/-1}
 </style>
 </head>
 <body>
-<header class="nav"><div class="in"><a class="mark" href="../"><img src="../img/tr-tile.png" alt="" style="height:32px;width:auto;display:block"><b>TUNGSTEN ROYCE</b></a><nav class="links"><a href="../">HOME</a><a href="../bifold.html">BIFOLD</a><a href="../projects.html">PROJECTS</a><a class="on">BUILD YOUR OPENING</a><a href="../quote.html">QUOTE</a></nav><a class="cta" href="#" onclick="stepShow(7);return false">GET A QUOTE</a></div><span id="modeseg" hidden><button></button><button></button></span></header>
+<header class="nav"><div class="in"><a class="mark" href="../"><img src="../img/tr-tile.png" alt=""><b>Tungsten Royce</b></a><nav class="links"><a href="../bifold.html">Bifold</a><a href="../swinging.html">Swinging carriage</a><a href="../projects.html">Projects</a><a href="../shop.html">The shop</a><a class="on" href="./">Build your opening</a></nav><div class="acts"><button class="themebtn" type="button" aria-label="Light / dark" onclick="(function(r){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tr-theme',r.dataset.theme)}catch(e){}})(document.documentElement)"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="cta" href="#" onclick="stepShow(7);return false">Start a quote</a></div></div><span id="modeseg" hidden><button></button><button></button></span></header>
 <main>
 <div class="card" id="stepper" style="padding:8px 12px"><div class="steps" id="steps"></div></div>
 <div id="stagebox"></div>
-<div class="card step" id="step1"><div class="eyebrow">THE COLLECTION</div><h2>Discover the range</h2><p class="lead">Every door is built to your opening. Enter at your leisure.</p><div id="range" class="range"></div><div id="p2"></div></div>
-<div class="card step" id="step2"><div class="eyebrow">CONFIGURATION</div><h2 id="cfgTitle">Configuration</h2><div class="cfgwrap"><div id="cfgBig" class="cfgbig"></div><div id="cfgs" class="cfgs"></div></div></div>
-<div class="card step" id="step3"><div class="eyebrow">YOUR OPENING</div><h2>How big is the opening?</h2><p class="lead">Outside of the frame, in inches. Close is fine — we measure before we build.</p><div id="p1"></div><div id="sizeviz" style="margin-top:14px"></div></div>
-<div class="card step" id="step4"><div class="eyebrow">MATERIALS &amp; FINISH</div><h2>Make it yours</h2><div id="drivecards"></div><div id="lookcards" class="lookcards"></div><div id="lookopts"></div><div id="p3" class="grps" hidden></div><div id="p3b" hidden></div></div>
-<div class="card step" id="step5"><div class="eyebrow">YOUR DOOR</div><h2>Enter at your leisure</h2><p class="lead">Built to your opening. Open it.</p><div id="p4"></div></div>
-<div class="card step" id="step6"><div class="eyebrow">DETAILS</div><h2>Anything about the opening or the job?</h2><div id="p5" class="grps"></div></div>
-<div class="card step" id="step7"><div class="eyebrow">GET A QUOTE</div><h2>Send it to us</h2><p class="lead">We quote from this and build your concept drawing.</p><div id="p6"></div>
+<div class="card step" id="step1"><div class="eyebrow">The collection</div><h2>Discover the range</h2><p class="lead">Every door is built to your opening. Enter at your leisure.</p><div id="range" class="range"></div><div id="p2"></div></div>
+<div class="card step" id="step2"><div class="eyebrow">Configuration</div><h2 id="cfgTitle">Configuration</h2><div class="cfgwrap"><div id="cfgBig" class="cfgbig"></div><div id="cfgs" class="cfgs"></div></div></div>
+<div class="card step" id="step3"><div class="eyebrow">Your opening</div><h2>How big is the opening?</h2><p class="lead">Outside of the frame, in inches. Close is fine — we measure before we build.</p><div id="p1"></div><div id="sizeviz" style="margin-top:14px"></div></div>
+<div class="card step" id="step4"><div class="eyebrow">Materials &amp; finish</div><h2>Make it yours</h2><div id="drivecards"></div><div id="lookcards" class="lookcards"></div><div id="lookopts"></div><div id="p3" class="grps" hidden></div><div id="p3b" hidden></div></div>
+<div class="card step" id="step5"><div class="eyebrow">Your door</div><h2>Enter at your leisure</h2><p class="lead">Built to your opening. Open it.</p><div id="p4"></div></div>
+<div class="card step" id="step6"><div class="eyebrow">Details</div><h2>Anything about the opening or the job?</h2><div id="p5" class="grps"></div></div>
+<div class="card step" id="step7"><div class="eyebrow">Get a quote</div><h2>Send it to us</h2><p class="lead">We quote from this and build your concept drawing.</p><div id="p6"></div>
   <div class="send">
     <div class="f"><label>Name</label><input id="q_name" autocomplete="name"></div>
     <div class="f"><label>Email</label><input id="q_email" type="email" autocomplete="email"></div>
@@ -316,7 +316,7 @@ body.staged.st5 main>#stepnav{grid-column:1/-1}
   <div id="smsg" hidden></div>
 </div>
 
-<footer>BiFolded · Tungsten Royce</footer>
+<footer>Tungsten Royce</footer>
 </main>
 
 <script src="https://verify.bifolded.com/engine/tr-door-engine-1.0.js"></script>
@@ -502,13 +502,52 @@ const PLATES={clad_h:"assets/34073b219_generated_image.jpg",clad_v:"assets/2a017
 const RANGE3D=new Set(["ready_clad", "carriage_arc", "carriage_arc_door", "carriage_solid", "clad_h", "clad_h_slim", "clad_h_squares", "clad_metal", "clad_metal_tall", "clad_v", "clad_tg", "clad_bb", "clad_v_offset", "clad_v_squares", "clad_v_trapezoid", "flush_paint", "flush_paint_squares", "flush_trim", "fullview", "fullview_clear", "fullview_two", "glass_panel", "louvre", "rs_2x2", "rs_2x3", "rs_3x1", "rs_3x2", "rs_4row", "rs_4x1_plank", "rs_awning", "rs_clear", "rs_xcross", "rs_xcross_cedar", "seamless_long", "seamless_offset", "seamless_slim", "seamless_tall", "seamless_trapezoid", "slab", "slab_both", "slab_long", "slab_offset", "slab_patina", "slab_single", "slab_slim", "slab_squares", "slab_tall", "slab_trap_door", "slab_trapezoid"]);
 /* the order of the Style page (Ryan 23 Nov): not only rail and stile with glass up top - flush wood clad, T&G clad, board and batten and the arched carriage in the mix, "to show our capabilities"; the rest follow in the catalogue order */
 const RANGE_TOP=["rs_3x2","clad_h","carriage_arc","clad_tg","clad_bb","ready_clad","rs_xcross_cedar","seamless_long","rs_xcross"];
+const FAMGROUPS=[   // 26 Nov (Ryan): "the families have conventional swing out, Rail and Stile Bifold, Cladded Bifold" - three, in his order
+ {k:"carriage",n:"Conventional swing out",job:["wagon-wheel-project-3","swinging.html","Swinging carriage"]},
+ {k:"rs",n:"Rail and stile bifold",job:["fgd-bifold-garage-door-14","projects/white-craftsman.html","White craftsman"]},
+ {k:"clad",n:"Cladded bifold",job:["fgd-bifold-garage-doors4","projects/travertine-plank.html","Travertine plank"]}];
+const FAMSUBS={rs:[["rs","Rail and stile"],["glass","Full-view glass"]],clad:[["clad","Clad"],["seamless","Seamless"],["flush","Flush"]],carriage:[["carriage",""]]};
+function famSubOf(d){ const k=d.k||""; if(/^(clad_|ready_clad|louvre)/.test(k)) return "clad"; if(/^seamless_/.test(k)) return "seamless"; if(/^flush_/.test(k)) return "flush"; if(/^carriage_/.test(k)) return "carriage"; if(/^(fullview|glass_panel)/.test(k)) return "glass"; if(/^rs_/.test(k)) return "rs";
+  const f=famFor(d,d.rep||S.finish_out,d.c||S.construction); return f==="tbflush"?"seamless":(f==="tbtrim"||f==="tbpaint")?"flush":/^tbclad/.test(f)?"clad":(f==="glasspanel"||f==="fullview")?"glass":/^carriage/.test(f)?"carriage":"rs"; }
+function famGroupOf(d){ const s=famSubOf(d); return s==="carriage"?"carriage":(s==="rs"||s==="glass")?"rs":"clad"; }
+/* 26 Nov (Ryan): "for bifold we should probably just devise the category to manual and automated ... they can option it later, but lets put it up front" */
+let DRIVEPICK=(()=>{ try{ return new URLSearchParams(location.search).get("drive")==="manual"?"manual":"auto"; }catch(e){ return "auto"; } })();
+window.drivePick=function(v){ DRIVEPICK=v; rangeCards(); };
+/* ?family= opens that family's whole range */
+(()=>{ try{ const f=new URLSearchParams(location.search).get("family"); if(FAMGROUPS.some(g=>g.k===f)){ window.__famOpen=f; } }catch(e){} })();
+/* 26 Nov (Ryan): Discover the range = one COLUMN per family; at the top of each, our best example as a door that OPENS when the mouse is over it; under it a few picked styles, the rest behind "All". */
+const FAMLEAD={carriage:"carriage_solid",rs:"rs_3x2",clad:"clad_h"};
+const FAMPICKS={carriage:["carriage_arc","carriage_arc_door"],rs:["rs_xcross_cedar","rs_awning","rs_2x2","rs_3x1","fullview","glass_panel"],clad:["clad_tg","clad_bb","clad_v","seamless_long","flush_paint","ready_clad"]};
+const FAMALL={}; if(window.__famOpen) FAMALL[window.__famOpen]=true;
+window.famAll=function(k){ FAMALL[k]=!FAMALL[k]; rangeCards(); };
+window.leadPick=function(g){ rangePick(FAMLEAD[g]); if(g==="carriage"){ try{ cfgPick(2,"1L1R"); }catch(e){} } };
+function leadWire(){ const touch=!matchMedia("(hover: hover)").matches;
+  document.querySelectorAll(".famlead video").forEach(v=>{ if(v._w) return; v._w=1; const OPEN=+v.dataset.open||1.8; let leaving=false;
+    const card=v.closest(".famlead");
+    v.addEventListener("timeupdate",()=>{ if(!leaving&&!v.loop&&v.currentTime>=OPEN) v.pause(); });
+    v.addEventListener("ended",()=>{ leaving=false; try{ v.currentTime=0; }catch(e){} });
+    if(touch){ v.loop=true; try{ new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting?v.play().catch(()=>{}):v.pause(); }),{threshold:.6}).observe(v); }catch(e){} return; }
+    card.addEventListener("mouseenter",()=>{ leaving=false; if(v.currentTime>=OPEN) return; v.play().catch(()=>{}); });
+    card.addEventListener("mouseleave",()=>{ leaving=true; v.play().catch(()=>{}); });
+    card.addEventListener("focusin",()=>{ leaving=false; v.play().catch(()=>{}); }); card.addEventListener("focusout",()=>{ leaving=true; v.play().catch(()=>{}); }); }); }
 function rangeCards(){
   const el=$("range"); if(!el) return;
-  el.innerHTML=DESIGNS.filter(d=>isOn("designs",d.k)&&isOn("fams",famFor(d,d.rep||S.finish_out,d.c||S.construction))).map((d,i)=>[RANGE_TOP.indexOf(d.k)<0?100+i:RANGE_TOP.indexOf(d.k),d]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).map(d=>{ const f=Object.assign({},FAMS.find(x=>x.k===famFor(d,d.rep||S.finish_out,d.c||S.construction))||FAMS[0],{k:d.k,n:d.n}); const g=f.sig||{};
-    const svg=renderDoorViz(designS(d,d.rep||S.finish_out,d.c||S.construction),{mini:true});
+  const list=DESIGNS.filter(d=>isOn("designs",d.k)&&isOn("fams",famFor(d,d.rep||S.finish_out,d.c||S.construction))).map((d,i)=>[RANGE_TOP.indexOf(d.k)<0?100+i:RANGE_TOP.indexOf(d.k),d]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const nmOf=d=>{ const nm=String(d.n||"").replace(/^(Clad|Seamless|Flush)\s+—\s+/,""); return nm.charAt(0).toUpperCase()+nm.slice(1); };
+  const card=d=>{ const svg=renderDoorViz(designS(d,d.rep||S.finish_out,d.c||S.construction),{mini:true});
     const plate=RANGE3D.has(d.k)?'range/'+d.k+'.jpg':PLATES[d.k];   // 20 Nov: the card is the door's own 3D render (range/<design>.jpg, shot from TR 3D Engine 2.0); a design without one falls back to its plate, then its elevation
     const pic=plate?'<div class="ph" style="background-image:url(\''+plate+'\')"></div>':'<div class="ph el">'+svg+'</div>';
-    return '<div class="rng'+(S.design===d.k?" on":"")+'" onclick="rangePick(\''+d.k+'\')">'+pic+'<div class="rn">'+esc(f.n)+'</div><div class="go">DESIGN THIS DOOR →</div></div>'; }).join("");
+    return '<div class="rng'+(S.design===d.k?" on":"")+'" onclick="rangePick(\''+d.k+'\')">'+pic+'<div class="rn">'+esc(nmOf(d))+'</div><div class="go">Design this door <i>→</i></div></div>'; };
+  const groups=FAMGROUPS.map(g=>[g,list.filter(d=>famGroupOf(d)===g.k)]).filter(x=>x[1].length);
+  el.innerHTML='<div class="famcols">'+groups.map(x=>{ const g=x[0], all=x[1], j=g.job, lead=all.find(d=>d.k===FAMLEAD[g.k])||all[0];
+      const picks=FAMPICKS[g.k].map(k=>all.find(d=>d.k===k)).filter(Boolean), rest=all.filter(d=>d!==lead&&picks.indexOf(d)<0);
+      const restHtml=FAMALL[g.k]?FAMSUBS[g.k].map(sb=>{ const ds=rest.filter(d=>famSubOf(d)===sb[0]); return ds.length?((sb[1]&&FAMSUBS[g.k].length>1?'<h4 class="famsub">'+esc(sb[1])+'</h4>':'')+'<div class="famgrid">'+ds.map(card).join("")+'</div>'):""; }).join(""):"";
+      return '<section class="famcol" id="fam-'+g.k+'"><div class="famhead"><h3>'+esc(g.n)+'</h3>'+(g.k!=="carriage"?'<div class="drv"><button type="button" class="'+(DRIVEPICK==="auto"?"on":"")+'" onclick="drivePick(\'auto\')">Automated</button><button type="button" class="'+(DRIVEPICK==="manual"?"on":"")+'" onclick="drivePick(\'manual\')">Manual</button></div>':'')+'</div>'+
+        '<div class="famlead'+(S.design===lead.k?" on":"")+'" tabindex="0" onclick="leadPick(\''+g.k+'\')" onkeydown="if(event.key===\'Enter\')leadPick(\''+g.k+'\')"><video muted playsinline preload="auto" poster="range/open/'+g.k+'.jpg" data-open="1.8"><source src="range/open/'+g.k+'.mp4" type="video/mp4"></video><div class="rn">'+esc(nmOf(lead))+'</div><div class="go">Design this door <i>→</i></div></div>'+
+        '<div class="famgrid">'+picks.map(card).join("")+'</div>'+restHtml+
+        (rest.length?'<button type="button" class="famall" onclick="famAll(\''+g.k+'\')">'+(FAMALL[g.k]?"Fewer":"All "+all.length)+'</button>':'')+
+        (j?'<a class="job" href="../'+j[1]+'"><img src="../img/800/'+j[0]+'.jpg" alt="'+esc(j[2])+'" loading="lazy"><b><span>'+esc(j[2])+'</span></b></a>':'')+'</section>'; }).join("")+'</div>';
+  leadWire();
 }
 function rangePick(k){ pickDesign(k); rangeCards(); stepShow(2); }
 /* ---- CONFIGURATION: the chosen door large + the fold configurations as architectural symbols ---- */
@@ -524,6 +563,9 @@ function cfgPick(n,sp){
   S.doors=n; S.split=sp; draw(); cfgCards(); famCards(); stepShow(3);
 }
 loadCladProfiles();
+/* 5 Dec — Set the scene follows the Scene matrix in TR 2.0 Concept (Website and Start columns, from the book through tr-intake web_scene):
+   which choices each pick offers and what a visitor starts on. No answer = the engine's own lists and baseline. */
+try{ fetch(ENDPOINT,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"web_scene"})}).then(r=>r&&r.ok?r.json():null).then(j=>{ if(j&&j.ok&&j.allow&&window.TR3D&&TR3D.presets) TR3D.presets({allow:j.allow,base:j.base||{}}); }).catch(()=>{}); }catch(e){}
 /* 9 Nov — the range follows the ⚙ Designs matrix in TR 2.0 Concept (Website column, live from the book through tr-intake web_designs);
    designs.json stays only as the fallback when the function cannot be reached. */
 let ALL_DESIGNS=null;
@@ -1224,7 +1266,7 @@ const snap=n=>n===2?3:n===6?7:n;
 function mk(host,id,label,before){ let s=$(id); if(!s){ s=document.createElement("div"); s.className="fsec"; s.id=id; s.innerHTML='<div class="fl"><span>'+label+'</span><b></b></div><div class="fb"></div>'; before?host.insertBefore(s,before):host.appendChild(s); } return s; }
 function setup(){
   const s3=$("step3"), s4=$("step4");
-  s3.querySelector(".eyebrow").textContent="SIZE & DETAILS"; s4.querySelector(".eyebrow").textContent="COLOR & HARDWARE"; $("step5").querySelector(".eyebrow").textContent="SET THE SCENE";
+  s3.querySelector(".eyebrow").textContent="Size & details"; s4.querySelector(".eyebrow").textContent="Color & hardware"; $("step5").querySelector(".eyebrow").textContent="Set the scene";
   mk(s3,"fcfg","Fold"); $("fcfg").querySelector(".fb").appendChild($("cfgs"));
   mk(s3,"fmd","Entry door · in the fold"); $("fmd").appendChild($("grpMan")); mk(s3,"flock","Locking");
   mk(s3,"ft24","Heated / cooled garage · premium"); mk(s3,"fthr","Threshold"); mk(s3,"fown","Your cladding"); mk(s3,"ftop","Opening top"); mk(s3,"fglass","Glass"); mk(s3,"fgh","Glass height"); mk(s3,"fgopt","Glass options"); mk(s3,"fpanel","Panel"); mk(s3,"fstile","Panel stiles"); mk(s3,"fclad","Cladding"); mk(s3,"fside","Sidelites"); mk(s3,"fmatch","Matching entry door");
@@ -1323,7 +1365,7 @@ const re3d=()=>{ if($("viz3d")&&$("viz3d").style.display!=="none") mvShow(); };
 const isPair=()=>S.doors===2&&S.split==="1L1R";
 window.flowTop=function(v){ if(v==="arched"){ S.situations.arched_top=S.situations.arched_top||{fields:{rise:"12"}}; if(!isPair()){ cfgPick(2,"1L1R"); return; } } else delete S.situations.arched_top; moreDraw(); re3d(); };
 window.flowRise=function(v){ const n=Math.max(2,Math.min(60,parseFloat(v)||12)); if(sit("arched_top")){ sit("arched_top").fields.rise=String(n); moreDraw(); re3d(); } };
-window.flowSide=function(v){ if(v==="none") delete S.situations.sidelites; else S.situations.sidelites={fields:Object.assign({},(sit("sidelites")||{}).fields,{side:v})}; moreDraw(); };
+window.flowSide=function(v){ v="none"; if(v==="none") delete S.situations.sidelites; else S.situations.sidelites={fields:Object.assign({},(sit("sidelites")||{}).fields,{side:v})}; moreDraw(); };
 window.flowMatch=function(v){ delete S.situations.entry_door; delete S.situations.pivot_single; if(v==="entry") S.situations.entry_door={fields:{}}; if(v==="pivot") S.situations.pivot_single={fields:{}}; moreDraw(); };
 /* custom glass (Ryan 22 Nov): insulated · low-e · frosted · laminated - any mix, only when the door has glass. Rides as the glass_special situation the office already reads. */
 const GOPTS=[["insulated","Insulated"],["lowe","Low-E"],["frosted","Frosted"],["laminated","Laminated"]];
@@ -1492,9 +1534,168 @@ window.sitRow=sitRow=function(){ const menus=$("sitmenus"), el=$("sits"); if(!me
     return '<span class="sit on">'+esc(s.n)+'<span class="x" onclick="sitToggle(\''+k+'\')">✕</span></span>'+(s.f.length?'<span class="sitf">'+s.f.map(f=>'<input placeholder="'+esc(f)+'" value="'+esc((S.situations[k].fields||{})[f]||"")+'" oninput="sitField(\''+k+'\',\''+esc(f)+'\',this.value)">').join("")+'</span>':""); }).join(""); try{ $("p5").style.display=(menus.innerHTML||el.innerHTML)?"":"none"; }catch(e){} };
 { const _sit=sitRow; window.sitRow=sitRow=function(){ _sit.apply(this,arguments); if(STEP===7&&$('fsum')) try{ sumDraw(); }catch(e){} }; }
 setup(); stepShow(STEP);
+const _rp26=rangePick; window.rangePick=rangePick=function(k){ _rp26(k); try{ const d=designBy(k); if(d&&famGroupOf(d)!=="carriage") setDrive(DRIVEPICK==="auto"); }catch(e){} };
 try{ const k=new URLSearchParams(location.search).get("style"); if(k){ const go=()=>{ if(designBy(k)&&STEP===1){ rangePick(k); return true; } }; if(!go()) setTimeout(go,1500); } }catch(e){}
 })();
 </script>
 
+<style id="tr26">
+/* 26 Nov 2026 (Ryan): the builder wears the Tungsten Royce site itself - the cream / ink / logo-maroon grade and its dark turn-over, Instrument Serif + Instrument Sans, the site's nav.
+   It had been left in the bifolded.com charcoal + mono skin, so stepping in from the home page read as leaving the site. */
+html:root{--bg:#f4f0e9;--fg:#1e1a16;--card:#efe9df;--sec:#e9e2d7;--mfg:#6b6259;--bd:#d6ccbd;--acc:#942824;--act:#942824;--accd:#c7a9a6;--on:#f1e3dc;--purple:#942824;--gold:#942824;--ink:#1e1a16;--line:#d6ccbd;--muted:#6b6259;--mut:#6b6259;--warn:#8a5200;--ok:#1d7a46;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"Instrument Sans",system-ui,sans-serif;--ease:cubic-bezier(.23,1,.32,1);color-scheme:light}
+html:root[data-theme="dark"]{--bg:#17140f;--fg:#f1ebe2;--card:#1e1914;--sec:#221d17;--mfg:#a39b91;--bd:#3a332b;--acc:#d2605a;--act:#a8322d;--accd:#6e2925;--on:#2b1b17;--purple:#d2605a;--gold:#d2605a;--ink:#f1ebe2;--line:#3a332b;--muted:#a39b91;--mut:#a39b91;--warn:#e0a24a;--ok:#8fc69a;color-scheme:dark}
+html,html body{background:var(--bg);color:var(--fg);transition:background-color 260ms var(--ease),color 260ms var(--ease)}
+html body{font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+html main{max-width:1280px;padding:112px 0 0;margin:0 auto 96px;width:calc(100% - 48px)}
+@media(min-width:1100px){html main{width:calc(100% - 160px)}}
+/* nav - the site's bar */
+html header.nav{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--bd);backdrop-filter:blur(10px)}
+html header.nav .in{max-width:1280px;width:calc(100% - 48px);padding:0;height:72px}
+@media(min-width:1100px){html header.nav .in{width:calc(100% - 160px)}}
+html header.nav .mark{gap:12px;color:var(--fg)}html header.nav .mark img{height:44px!important}
+html header.nav .mark b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+html header.nav .links{gap:30px}html header.nav .links a{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;color:var(--fg);position:relative;padding:6px 0}
+html header.nav .links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease)}
+html header.nav .links a:hover{color:var(--fg)}html header.nav .links a:hover:after,html header.nav .links a.on:after{transform:scaleX(1)}html header.nav .links a.on{color:var(--acc)}
+html header.nav .acts{display:flex;align-items:center;gap:16px}
+html header.nav .cta{font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.01em;text-transform:none;background:var(--act);color:#f4f0e9;height:44px;padding:0 20px;display:inline-flex;align-items:center;border-radius:2px;transition:transform 160ms var(--ease),filter 160ms var(--ease)}
+html header.nav .cta:hover{filter:brightness(1.08)}html header.nav .cta:active{transform:scale(.97)}
+html .themebtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0;transition:background-color 160ms var(--ease),transform 160ms var(--ease)}
+html .themebtn:hover{background:var(--sec)}html .themebtn:active{transform:scale(.94)}html .themebtn svg{width:18px;height:18px}html .themebtn .sun{display:none}html[data-theme="dark"] .themebtn .sun{display:block}html[data-theme="dark"] .themebtn .moon{display:none}
+@media(max-width:1000px){html header.nav .links{display:none}}
+@media(max-width:520px){html header.nav .mark b{font-size:17px}html header.nav .cta{padding:0 14px;font-size:14px}html header.nav .in{height:64px}html main{padding-top:92px}}
+/* type */
+html h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,60px);line-height:1.02;letter-spacing:-.014em;color:var(--fg);margin:0 0 12px}
+html .eyebrow{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--acc);margin-bottom:14px}
+html .lead{font-size:18px;line-height:1.45;color:var(--mfg);max-width:620px;margin:0 0 30px}
+html footer{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--mfg);margin-top:64px}
+/* steps */
+html #stepper{border-bottom:1px solid var(--bd)}
+html .steps button{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--mfg);padding:16px 26px 16px 0;position:relative;transition:color 160ms var(--ease)}
+html .steps button b{font-family:var(--serif);font-weight:400;font-size:17px;color:var(--accd);margin-right:8px}
+html .steps button.on{color:var(--fg)}html .steps button.on b,html .steps button.done b{color:var(--acc)}html .steps button.done{color:var(--fg)}
+html .steps button.on:after{content:"";position:absolute;left:0;right:26px;bottom:-1px;height:2px;background:var(--acc)}
+html .steps button:hover{color:var(--fg)}
+html #stepnav{border-top:1px solid var(--bd);padding:22px 0;gap:10px}
+/* controls */
+html button{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.01em;text-transform:none;background:transparent;color:var(--fg);border:1px solid var(--bd);border-radius:0;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease),transform 160ms var(--ease)}
+html button:hover{border-color:var(--fg)}html button:active{transform:scale(.97)}
+html button.go,html #stepnav button.go{background:var(--act);border-color:var(--act);color:#f4f0e9;font-weight:500}html button.go:hover{filter:brightness(1.08);border-color:var(--act)}
+html #stepnav button{font-family:var(--sans);font-size:15px;letter-spacing:.01em;text-transform:none;padding:0 26px;height:48px;border-color:var(--bd);color:var(--fg)}
+html .seggrp button.on{background:var(--act);border-color:var(--act);color:#f4f0e9}
+html input,html select,html textarea{font-family:var(--sans);font-size:16px;background:color-mix(in srgb,var(--bg) 60%,var(--card));color:var(--fg);border:1px solid var(--bd);padding:12px 14px;transition:border-color 160ms var(--ease)}
+html input:focus,html select:focus,html textarea:focus{outline:0;border-color:var(--fg)}
+html .f label,html .grp .ttl,html .cfgn,html .fam .fn,html .combo,html .sit,html .mvchip,html .ftin,html #bmsg,html .ghin{font-family:var(--sans);letter-spacing:.01em;text-transform:none;font-size:13px}
+html .f label{color:var(--mfg);font-weight:500}html .grp .ttl,html .cfgn{color:var(--acc);font-weight:500}
+html .grp{background:transparent;border:1px solid var(--bd)}
+html .cfg,html .fam,html .sit,html .tile,html .lk,html .mvchip{background:transparent;border:1px solid var(--bd);color:var(--fg);transition:border-color 160ms var(--ease),background-color 160ms var(--ease),transform 160ms var(--ease)}
+html .cfg:hover,html .fam:hover,html .sit:hover,html .tile:hover,html .lk:hover{border-color:var(--fg)}
+html .cfg.on,html .fam.on,html .sit.on,html .tile.on,html .lk.on{background:var(--on);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+html .cfg .cl{font-family:var(--sans);font-size:13px;letter-spacing:.01em;color:var(--fg)}
+html .tile .tn{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--fg);padding:11px 12px}
+html .tile .tn span{font-size:12px;color:var(--mfg);text-transform:none;font-weight:400}
+html .tile .ph{background:var(--sec)}html .cladtile .sect{background:var(--card);border-top:1px solid var(--bd)}
+html .swb .nm{font-family:var(--sans);font-size:11px;letter-spacing:0;color:var(--fg)}
+html #cardFinish h2,html #viztitle{font-family:var(--sans);font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--acc);font-weight:500}
+html .fsec>.fl{font-family:var(--sans);font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--mfg);font-weight:500;margin:0 0 12px}
+html .fsec>.fl b{color:var(--acc);font-weight:500}
+html #fsum dt{font-family:var(--sans);font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--mfg)}
+html #fsum .ed{font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--acc)}
+html #fmd text{font-family:var(--sans);fill:var(--mfg)}
+html .fthx em{font-family:var(--sans);letter-spacing:.01em;text-transform:none;font-size:14px}
+html #q_msgline{color:var(--acc)}
+/* the 3D stage keeps its own dark frame in both grades */
+html .mvwrap{border:1px solid var(--bd)}html #viz svg{border:1px solid var(--bd)}
+html body.staged #stagebox{background:var(--bg)}
+html img.t3{background:var(--sec)}html img.t3.wait{background:linear-gradient(100deg,var(--sec) 30%,var(--card) 50%,var(--sec) 70%);background-size:300% 100%}
+/* the range, split by family */
+html .famnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 44px}
+html .famnav a{font-size:15px;font-weight:500;color:var(--fg);text-decoration:none;border:1px solid var(--bd);padding:0 18px;height:44px;display:inline-flex;align-items:center;transition:border-color 160ms var(--ease),background-color 160ms var(--ease),transform 160ms var(--ease)}
+html .famnav a:hover{border-color:var(--fg)}html .famnav a:active{transform:scale(.97)}html .famnav a.on{background:var(--act);border-color:var(--act);color:#f4f0e9}
+html .range{display:block}
+html .famsec{margin:0 0 64px;scroll-margin-top:96px}html .famsec.off{display:none}
+html .famhead{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-top:1px solid var(--bd);padding:22px 0 22px}
+html .famhead h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.012em;margin:0;color:var(--fg)}
+html .famhead h3 span{color:var(--mfg)}
+html .famhead a{font-size:15px;font-weight:500;color:var(--fg);text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--bd);padding-bottom:3px;transition:border-color 160ms var(--ease)}html .famhead a:hover{border-color:var(--fg)}
+html .famgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1100px){html .famgrid{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){html .famgrid{grid-template-columns:1fr 1fr;gap:10px}}
+html .famgrid .job{position:relative;display:block;overflow:hidden;grid-column:span 2;grid-row:span 2;background:var(--sec)}
+html .famgrid .job img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 700ms var(--ease)}html .famgrid .job:hover img{transform:scale(1.03)}
+html .famgrid .job b{position:absolute;left:18px;bottom:16px;right:18px;color:#fff;font-weight:500;font-size:15px;z-index:2;display:flex;justify-content:space-between;gap:12px}
+html .famgrid .job:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(16 13 11 / .7),transparent 45%)}
+
+html .rng{background:var(--sec);border:0;cursor:pointer;transition:transform 220ms var(--ease)}html .rng:hover{transform:translateY(-2px)}
+html .rng.on{box-shadow:0 0 0 2px var(--acc)}
+html .rng .ph{transition:transform 700ms var(--ease)}html .rng:hover .ph{transform:scale(1.03)}
+html .rng .ph:after{background:linear-gradient(to top,rgb(16 13 11 / .78) 0%,transparent 55%)}
+html .rng .rn{font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:0;color:#fff;left:16px;right:16px;bottom:38px;text-shadow:none}
+html .rng .go{font-family:var(--sans);font-size:13px;letter-spacing:.01em;color:rgb(255 255 255 / .78);bottom:15px;display:inline-flex;gap:6px}html .rng .go i{font-style:normal;transition:transform 220ms var(--ease)}html .rng:hover .go{color:#fff}html .rng:hover .go i{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){html *,html *:before,html *:after{transition-duration:0s!important;animation-duration:0s!important}}
+/* pass 2 */
+html .fsec{margin:30px 0 0}
+html .fsec .tile .tn{font-size:13px;padding:9px 10px}
+html .t24{flex-wrap:wrap}html .t24 button,html .fsec button:not(.go):not(.ed){font-family:var(--sans);font-size:14px;letter-spacing:.01em;text-transform:none;padding:0 18px;min-height:44px;border:1px solid var(--bd);color:var(--fg);background:transparent}
+html .t24 button:hover{border-color:var(--fg)}
+html .t24 button.on,html .fsec button.on:not(.go){border-color:var(--acc);color:var(--acc);background:var(--on);box-shadow:inset 0 0 0 1px var(--acc)}
+html .cfg svg rect{fill:var(--bg);stroke:var(--fg)}html .cfg svg path[stroke-dasharray]{stroke:var(--mfg)}html .cfg svg line,html .cfg svg path:not([stroke-dasharray]){stroke:var(--acc);fill:var(--acc)}
+html .cfg .cl .man{font-size:11px;letter-spacing:.01em;text-transform:none;color:var(--acc)}
+html .cfgn{width:64px}
+html #fmd rect{fill:var(--card);stroke:var(--bd)}html #fmd g.ok rect{stroke:var(--acc)}html #fmd g.ok:hover rect{fill:var(--on)}html #fmd g.on rect{fill:var(--act)}html #fmd g.on text{fill:#f4f0e9}
+html #fsum .pv{background:var(--sec);border:1px solid var(--bd)}
+html #fsum .hd{font-family:var(--serif);font-size:22px;letter-spacing:-.01em;text-transform:none;color:var(--fg);padding:18px 0 8px}
+html #fsum dt,html #fsum dd,html #fsum .ed{border-top:1px solid var(--bd);font-size:14px;padding:9px 0}
+html #q_msgline.fthx{border:1px solid var(--acc);color:var(--fg)}html .fthx strong{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px)}html .fthx em b{color:var(--acc)}
+html #fpho .ph div{border:1px solid var(--bd)}
+html .mvchip{font-size:13px}
+html .swb{transition:transform 160ms var(--ease)}html .swb:hover{transform:translateY(-2px)}
+html .dmc{border-color:var(--bd);color:var(--mfg)}
+html .send{gap:16px}
+/* colourways: a swatch large enough to judge, its name in full beneath */
+html .sw,html #cardFinish .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;row-gap:8px}
+html .swb{width:auto;height:auto;aspect-ratio:1/1;border:1px solid var(--bd);margin-bottom:38px}
+html .swb .nm{top:calc(100% + 6px);left:0;right:0;font-size:12px;line-height:1.2;color:var(--fg);text-align:left}
+html .swb.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+html #cardFinish .swrow{margin-bottom:8px}
+/* phone */
+html header.nav .mark b,html header.nav .cta{white-space:nowrap}
+@media(max-width:520px){html header.nav .mark b{font-size:15px;letter-spacing:.06em}html header.nav .mark img{height:36px!important}html header.nav .mark{gap:8px}html header.nav .acts{gap:8px}html header.nav .cta{height:40px;padding:0 12px;font-size:13px}html .themebtn{width:36px;height:36px}
+ html .steps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}html .steps::-webkit-scrollbar{display:none}html .steps button{white-space:nowrap;flex:none;padding:14px 20px 14px 0}html .steps button.on:after{right:20px}
+ html h2{font-size:36px}html .lead{font-size:16px;margin-bottom:22px}html .famnav{gap:6px;margin-bottom:28px}html .famnav a{height:40px;padding:0 14px;font-size:14px}
+ html .famsec{margin-bottom:40px}html .famhead{flex-direction:column;gap:6px;padding:16px 0}
+ html .famgrid{grid-template-columns:1fr 1fr;gap:8px}html .famgrid .job{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2}
+ html .rng .rn{font-size:13px;left:10px;right:10px;bottom:10px;line-height:1.2}html .rng .go{display:none}
+ html .sw,html #cardFinish .sw{grid-template-columns:repeat(5,1fr)}html .swb .nm{font-size:11px}}
+/* the same page transition as the rest of the site, in and out of the builder */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:180ms cubic-bezier(.23,1,.32,1) both tr-vt-out}::view-transition-new(root){animation:260ms cubic-bezier(.23,1,.32,1) both tr-vt-in}
+@keyframes tr-vt-out{to{opacity:0}}@keyframes tr-vt-in{from{opacity:0;transform:translateY(6px)}}
+html .famsub{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--mfg);margin:28px 0 12px}
+html .drv{display:inline-flex}html .drv button{height:40px;padding:0 16px;font-size:14px}html .drv button+button{border-left:0}html .drv button.on{background:var(--act);border-color:var(--act);color:#f4f0e9}
+html .famhead{align-items:center}
+/* Discover the range: a column per family, the opening door on top */
+html .famcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+@media(max-width:1099px){html .famcols{grid-template-columns:1fr;gap:48px}}
+html .famcol{min-width:0;scroll-margin-top:96px}
+html .famcol .famhead{border-top:1px solid var(--bd);padding:18px 0;min-height:76px;box-sizing:border-box}
+html .famcol .famhead h3{font-size:clamp(24px,2.1vw,32px)}
+html .famlead{position:relative;display:block;aspect-ratio:706/446;overflow:hidden;background:var(--sec);cursor:pointer;margin-bottom:12px;outline:0;transition:transform 220ms var(--ease)}
+html .famlead:hover{transform:translateY(-2px)}html .famlead.on,html .famlead:focus-visible{box-shadow:0 0 0 2px var(--acc)}
+html .famlead video{width:100%;height:100%;object-fit:cover;display:block}
+html .famlead:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(16 13 11 / .72),transparent 42%);pointer-events:none}
+html .famlead .rn{position:absolute;left:18px;right:18px;bottom:40px;z-index:2;color:#fff;font-weight:500;font-size:18px}
+html .famlead .go{position:absolute;left:18px;bottom:16px;z-index:2;color:rgb(255 255 255 / .8);font-size:13px;display:inline-flex;gap:6px}html .famlead .go i{font-style:normal;transition:transform 220ms var(--ease)}html .famlead:hover .go i{transform:translateX(4px)}
+html .famcol .famgrid{grid-template-columns:1fr 1fr;gap:12px}
+html .famcol .rng .rn{font-size:14px;left:12px;right:12px;bottom:12px;line-height:1.2}html .famcol .rng .go{display:none}
+html .famcol .famsub{margin:22px 0 10px}
+html .famall{margin:12px 0 0;width:100%;height:44px}
+html .famcol .job{position:relative;display:block;overflow:hidden;aspect-ratio:3/2;margin-top:12px;background:var(--sec)}
+html .famcol .job img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 700ms var(--ease)}html .famcol .job:hover img{transform:scale(1.03)}
+html .famcol .job b{position:absolute;left:14px;bottom:12px;right:14px;color:#fff;font-weight:500;font-size:14px;z-index:2}
+html .famcol .job:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(16 13 11 / .7),transparent 45%)}
+html .famnav{display:none}
+html .eyebrow{display:none}
+</style>
 </body>
 </html>

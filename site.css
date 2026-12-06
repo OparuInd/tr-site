@@ -239,3 +239,95 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* logo field and the quote button share one geometry */
 .nav .btn--primary, .nav .btn { height: 44px; border-radius: 2px !important; display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+
+/* families */
+.famjump { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: calc(var(--s-5) * -1); }
+.famjump a { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--s-5); border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.famjump a:hover { border-color: var(--ink); } .famjump a:active { transform: scale(.97); }
+.fam { margin-top: var(--s-9); scroll-margin-top: 96px; }
+.fam__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-5); padding: var(--s-5) 0; border-top: 1px solid var(--line-strong); }
+.fam__head h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--t-h2); line-height: 1.05; letter-spacing: var(--display-tracking); margin: 0; }
+.fam__row { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-4); align-items: stretch; }
+.fam--flip .fam__row { grid-template-columns: 5fr 7fr; } .fam--flip .fam__job { order: 2; }
+.fam__job { position: relative; display: block; overflow: hidden; background: var(--surface); min-height: 420px; }
+.fam__job img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease-out); }
+.fam__job .wall__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s-4) var(--s-5); color: #fff; font-size: var(--t-small); font-weight: 500; background: linear-gradient(to top, rgb(16 13 11 / .7), transparent); opacity: 1; transform: none; }
+.fam__styles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); align-content: stretch; }
+.fam--row .fam__styles { grid-template-columns: repeat(4, 1fr); }
+.fstyle { position: relative; display: block; overflow: hidden; background: var(--surface); aspect-ratio: 4 / 3; color: #fff; text-decoration: none; transition: transform 220ms var(--ease-out); }
+.fstyle img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease-out); }
+.fstyle::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 13 11 / .72), transparent 50%); }
+.fstyle__n { position: absolute; left: var(--s-4); right: var(--s-4); bottom: var(--s-3); z-index: 1; font-size: var(--t-small); font-weight: 500; line-height: 1.25; }
+@media (hover: hover) and (pointer: fine) { .fstyle:hover { transform: translateY(-2px); } .fstyle:hover img, .fam__job:hover img { transform: scale(1.03); } }
+.fstyle:active { transform: scale(.985); }
+@media (max-width: 1023px) { .fam__row, .fam--flip .fam__row { grid-template-columns: 1fr; } .fam--flip .fam__job { order: 0; } .fam__job { min-height: 0; aspect-ratio: 3 / 2; } .fam--row .fam__styles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) { .fam { margin-top: var(--s-8); } .fam__head { flex-direction: column; gap: var(--s-3); } .fam__styles, .fam--row .fam__styles { gap: var(--s-2); } .fstyle__n { font-size: 13px; left: var(--s-3); bottom: var(--s-2); } .famjump a { height: 40px; padding: 0 var(--s-4); } }
+.fam--stack .fam__row { grid-template-columns: 1fr; } .fam--stack .fam__job { min-height: 0; aspect-ratio: 21 / 9; } .fam--stack .fam__styles { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 639px) { .fam--stack .fam__job { aspect-ratio: 3 / 2; } .fam--stack .fam__styles { grid-template-columns: 1fr 1fr; } }
+.fam__more { grid-template-columns: repeat(4, 1fr); margin-top: var(--s-4); }
+@media (max-width: 1023px) { .fam__more { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) { .fam__more { margin-top: var(--s-2); } }
+.tiles2 .tile__media { aspect-ratio: 16 / 9; }
+@media (prefers-reduced-motion: reduce) { .fstyle, .fstyle img, .fam__job img { transition: none; } }
+
+/* 26 Nov 2026: the first screen fits the screen. The headline ran up under the logo and the four facts fell below the fold on a laptop
+   (the bar is fixed, so the hero's old pull-up by the bar's height hid its top 72px, and the section-height reset let it grow past the screen):
+   the hero is exactly one screen, the headline scales with the screen's height as well as its width, and the bar keeps its clearance. */
+main > section.hero.hero--film2 { height: 100svh !important; min-height: 560px !important; margin-top: 0 !important; padding-top: calc(var(--nav) + var(--s-4)) !important; box-sizing: border-box; }
+main > section.hero.hero--film2 > .wrap { height: auto !important; padding-bottom: clamp(20px, 4svh, 56px); display: block; }
+.hero--film2 h1 { font-size: clamp(38px, min(5.6vw, 9.4svh), 84px); max-width: 14ch; margin: 0 0 clamp(12px, 2.6svh, 24px); }
+.hero--film2 .hero__lead { margin: 0 0 clamp(16px, 3.4svh, 32px); }
+.hero--film2 .btn-row { margin: 0; }
+.hero--film2 .hero__facts2 { margin-top: clamp(20px, 5svh, 64px); padding-top: clamp(12px, 2.4svh, 24px); }
+@media (max-width: 639px) { main > section.hero.hero--film2 { height: auto !important; min-height: 100svh !important; } .hero--film2 h1 { font-size: clamp(34px, min(10.5vw, 7svh), 48px); } }
+/* the bar on a phone: logo, Build your opening, menu - all inside the screen */
+@media (max-width: 639px) { .nav:not(.is-open) .nav__actions .btn { padding-inline: var(--s-3); font-size: 13px; height: 40px; } .nav__logo { font-size: 16px; gap: 8px; letter-spacing: .06em; } .nav__mark, .nav__mark img { height: 36px; } }
+@media (max-width: 379px) { .nav__logo { font-size: 0; gap: 0; } }
+.drv { display: inline-flex; margin-left: auto; }
+.drv button { height: 40px; padding: 0 var(--s-4); font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--line-strong); cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.drv button + button { border-left: 0; } .drv button:active { transform: scale(.97); }
+.drv button.on { background: var(--p-action); border-color: var(--p-action); color: var(--p-action-ink); }
+.fam__head { align-items: center; }
+@media (max-width: 639px) { .drv { margin-left: 0; } .fam__head { align-items: flex-start; } }
+
+/* v4 clean */
+.invite { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-8); align-items: center; }
+.invite__copy h2 { margin: 0 0 var(--s-6); text-wrap: balance; }
+.invite__door { display: block; position: relative; overflow: hidden; aspect-ratio: 706 / 446; background: var(--surface); }
+.invite__door video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 1023px) { .invite { grid-template-columns: 1fr; gap: var(--s-6); } }
+.fband { padding-block: var(--s-8) !important; }
+.fband .fam { margin-top: 0; }
+.fband__grid { display: grid; grid-template-columns: 8fr 4fr; gap: var(--s-4); height: min(76svh, 760px); min-height: 520px; }
+.fband--flip .fband__grid { grid-template-columns: 4fr 8fr; } .fband--flip .fband__big { order: 2; }
+.fband__big, .fband__sm { position: relative; display: block; overflow: hidden; background: var(--surface); min-height: 0; }
+.fband__big img, .fband__sm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms var(--ease-out); }
+.fband .wall__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s-4) var(--s-5); color: #fff; font-size: var(--t-small); font-weight: 500; background: linear-gradient(to top, rgb(16 13 11 / .7), transparent); opacity: 0; transform: translateY(6px); transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); }
+.fband a:hover .wall__cap, .fband a:focus-visible .wall__cap { opacity: 1; transform: none; }
+@media (hover: none) { .fband .wall__cap { opacity: 1; transform: none; } }
+@media (hover: hover) and (pointer: fine) { .fband__big:hover img, .fband__sm:hover img { transform: scale(1.03); } }
+.fband__side { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s-4); min-height: 0; }
+.fband__head { display: grid; gap: var(--s-5); justify-items: start; padding: var(--s-2) 0 var(--s-5); border-top: 1px solid var(--line-strong); padding-top: var(--s-5); }
+.fband__head h2 { font-size: clamp(32px, 3.3vw, 52px); line-height: 1.02; letter-spacing: var(--display-tracking-xl); margin: 0; text-wrap: balance; }
+.fband__head .drv { margin-left: 0; }
+.fband__head .btn-row { align-items: center; gap: var(--s-5); }
+.fband__pair { display: grid; grid-template-rows: 1fr 1fr; gap: var(--s-4); min-height: 0; }
+@media (max-width: 1023px) { .fband__grid, .fband--flip .fband__grid { grid-template-columns: 1fr; height: auto; min-height: 0; } .fband--flip .fband__big { order: 0; } .fband__big { aspect-ratio: 3 / 2; } .fband__side { order: -1; grid-template-rows: auto; } .fband__pair { grid-template-rows: none; grid-template-columns: 1fr 1fr; order: 3; } .fband__sm { aspect-ratio: 4 / 3; } .fband__grid { display: flex; flex-direction: column; } .fband__side { display: contents; } .fband__head { order: -1; } }
+/* the parts the browser draws */
+::selection { background: var(--p-accent); color: var(--p-accent-ink); }
+:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
+html { scrollbar-color: color-mix(in oklab, var(--p-ink) 35%, transparent) transparent; }
+@media (prefers-reduced-motion: reduce) { .fband__big img, .fband__sm img, .fband .wall__cap { transition: none; } }
+
+/* 5 Dec 2026 - the three approved lines (Ryan: "simple to the point and the tiering looks good ... please implement it") */
+.drv__line { display: none; margin: var(--s-3, 12px) 0 0; font-family: var(--font-display); font-size: clamp(20px, 1.7vw, 26px); line-height: 1.15; color: var(--p-text, inherit); }
+.drv:has([data-d="auto"].on) + .drv__line { display: block; }
+
+/* 5 Dec 2026 - "Custom wood doors, built in Orange County" above the hero headline (Ryan: doors, not only garage doors; garage stays in the title, description, photo text) */
+.hero__kick { margin: 0 0 var(--s-3, 12px); font-size: var(--t-label); font-weight: 500; letter-spacing: .04em; color: rgb(255 255 255 / .82); }
+
+/* 5 Dec 2026 - hero hook "Yours unfolds. Let others lift." - the second half sits back */
+.hero--film2 h1 { max-width: 17ch; }
+.hero--film2 h1 .h1-2 { color: rgb(255 255 255 / .64); font-size: calc(1em - 4px); }      /* Ryan 5 Dec: "Yours unfolds" 3 pt larger than "Let others lift" (Instrument Serif has one weight - no real bold) */
+.hero--film2 h1 .h1-u { margin-left: .2em; }      /* Ryan 5 Dec: capital U and a wider space before it (sample A of TR-hero-headline-samples-5Dec.jpg) */
