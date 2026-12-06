@@ -332,10 +332,15 @@ html { scrollbar-color: color-mix(in oklab, var(--p-ink) 35%, transparent) trans
 .hero--film2 h1 .h1-2 { color: rgb(255 255 255 / .64); font-size: calc(1em - 4px); }      /* Ryan 5 Dec: "Yours unfolds" 3 pt larger than "Let others lift" (Instrument Serif has one weight - no real bold) */
 .hero--film2 h1 .h1-u { margin-left: .2em; }      /* Ryan 5 Dec: capital U and a wider space before it (sample A of TR-hero-headline-samples-5Dec.jpg) */
 
-/* 6 Dec 2026 - "Custom wood doors, / built in Orange County" beside the name in the bar, two lines broken at the comma (Ryan: "I like the side but if we layered after the comma"). Under 1360 px it runs the menu into the phone number, so there the line stays above the hero headline (.hero__kick). */
+/* 6 Dec 2026 - the name in the bar stands at least 65% of the TR tile's height (Ryan: "increase the tungsten royce font so it's at least 65% TR logo height"): Instrument Serif caps are 0.74 em, so 39 px -> 29 px caps on the 44 px tile.
+   At that size the line "Custom wood doors, built in Orange County" no longer fits BESIDE the name (measured: beside tops out at 34 px), so it sits UNDER the name - his second pick.
+   1200-1359 px: 34 px is the most the bar holds before the menu meets the phone number, and the line stays above the hero headline (.hero__kick). Under 1200 the bar is as it was. */
 .nav__tag { display: none; }
+@media (min-width: 1200px) { .nav__bar > .nav__logo { font-size: 34px; } }
 @media (min-width: 1360px) {
-  .nav__bar > .nav__logo .nav__tag { display: block; margin-left: 4px; padding-left: 16px; border-left: 1px solid currentColor; font-family: var(--font-text); font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: .04em; text-transform: none; white-space: nowrap; opacity: .9; }
+  .nav__bar > .nav__logo { display: inline-grid; grid-template-columns: auto auto; column-gap: 12px; row-gap: 5px; align-items: center; font-size: 39px; line-height: .8; }
+  .nav__bar > .nav__logo .nav__mark { grid-row: 1 / span 2; }
+  .nav__bar > .nav__logo .nav__tag { display: block; grid-column: 2; font-family: var(--font-text); font-size: 12px; line-height: 1.15; font-weight: 500; letter-spacing: .045em; text-transform: none; white-space: nowrap; opacity: .9; }
   .hero__kick { display: none; }
 }
 
