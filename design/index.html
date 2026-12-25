@@ -352,7 +352,7 @@ const $=(id)=>document.getElementById(id);
 /* → TR Door Engine */
 /* → TR Door Engine */
 /* → TR Door Engine */
-async function loadCladProfiles(){ try{ const r=await fetch(ENDPOINT,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"cladding_profiles"})}); const j=await r.json(); if(j&&j.ok&&j.rows&&j.rows.length){ CLADP=j.rows.filter(x=>x.profile&&x.profile.type&&!/TR-\d{4}-\d{4}|\bU\d+\b/.test(String(x.name||""))); /* a job-built row (job number / unit in its name) never shows on the website */ if(S.clad_id&&!cladProfById(S.clad_id)) S.clad_id=null; if(typeof draw==="function"){ draw(); if(window.lookCards) lookCards(); } } }catch(e){} }
+async function loadCladProfiles(){ try{ const r=await fetch(ENDPOINT,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"cladding_profiles"})}); const j=await r.json(); if(j&&j.ok&&j.rows&&j.rows.length){ CLADP=j.rows.filter(x=>x.profile&&x.profile.type&&!/TR-\d{4}-\d{4}|\bU\d+\b/.test(String(x.name||""))); /* a job-built row (job number / unit in its name) never shows on the website */ if(S.clad_id&&!cladProfById(S.clad_id)){ S.clad_id=null; if(S.design&&window.cladCard) cladCard(designBy(S.design)); }   /* 24 Dec: the book's list lands after a quick pick or a ?style= link - keep the card's own boards, not the first vertical in the list */ if(typeof draw==="function"){ draw(); if(window.lookCards) lookCards(); } } }catch(e){} }
 let FAMON={}; // enabled map, synced to catalog group renderer_fams
 
 // ---------- RENDERER ----------
@@ -517,7 +517,7 @@ window.drivePick=function(v){ DRIVEPICK=v; rangeCards(); };
 (()=>{ try{ const f=new URLSearchParams(location.search).get("family"); if(FAMGROUPS.some(g=>g.k===f)){ window.__famOpen=f; } }catch(e){} })();
 /* 26 Nov (Ryan): Discover the range = one COLUMN per family; at the top of each, our best example as a door that OPENS when the mouse is over it; under it a few picked styles, the rest behind "All". */
 const FAMLEAD={carriage:"carriage_solid",rs:"rs_3x2",clad:"clad_h"};
-const FAMPICKS={carriage:["carriage_arc","carriage_arc_door"],rs:["rs_xcross_cedar","rs_awning","rs_2x2","rs_3x1","fullview","glass_panel"],clad:["clad_tg","clad_bb","clad_v","seamless_long","flush_paint","ready_clad"]};
+const FAMPICKS={carriage:["carriage_arc","carriage_arc_door"],rs:["rs_xcross_cedar","rs_awning","rs_2x2","rs_3x1","fullview","glass_panel"],clad:["clad_v","clad_tg","clad_bb","seamless_long","flush_paint","ready_clad"]};
 const FAMALL={}; if(window.__famOpen) FAMALL[window.__famOpen]=true;
 window.famAll=function(k){ FAMALL[k]=!FAMALL[k]; rangeCards(); };
 window.leadPick=function(g){ rangePick(FAMLEAD[g]); if(g==="carriage"){ try{ cfgPick(2,"1L1R"); }catch(e){} } };
@@ -1528,8 +1528,10 @@ window.stepShow=stepShow=function(n){ if(snap(n)===7&&STEP!==7) grab(); _show(sn
   if(STEP===7){ try{ delDraw(); instDraw(); rushDraw(); hdrDraw(); phoDraw(); }catch(e){} try{ sitRow(); }catch(e){} try{ sumDraw(); }catch(e){ console.warn('flow sum',e); } }
   render(); };
 window.stepGo=stepGo=function(d){ const N=Math.max(0,Math.min(4,idx()+d)); stepShow(MAP[N]); };
+const cladCard=window.cladCard=function(d9){ try{ if(d9&&(d9.cp||(d9.base==="slab"&&/^[hv]$/.test(d9.c||"")))){ const ty=d9.cp||"ship", co=d9.co||(d9.cp?"":d9.c.toUpperCase());   /* 24 Dec: the card sets the boards AND which way they run - Horizontal picked after a vertical door used to stay vertical */
+    const c9=CLADP.find(c=>c.profile&&c.profile.type===ty&&(ty==="bb"?/board/i.test(c.name||""):true)&&(co||String(c.profile.orient||"V").toUpperCase()!=="H"))||CLADP.find(c=>c.profile&&c.profile.type===ty); S.clad_orient=co; S.batten=null; if(c9) S.clad_id=c9.id; draw(); } }catch(e){} };
 window.rangePick=rangePick=function(k){ delete S.stiles; try{ $("r_gh").value=0; }catch(e){}   /* a new card clears the panel stiles pick and the glass height (the card may set its own) */
-  pickDesign(k); try{ const d9=designBy(k); if(d9&&d9.cp){ const c9=CLADP.find(c=>c.profile&&c.profile.type===d9.cp&&(d9.cp==="bb"?/board/i.test(c.name||""):true)&&String(c.profile.orient||"V").toUpperCase()!=="H")||CLADP.find(c=>c.profile&&c.profile.type===d9.cp); if(c9){ S.clad_id=c9.id; draw(); } } }catch(e){}   /* a card that names a cladding profile (T&G, board and batten) picks it */
+  pickDesign(k); cladCard(designBy(k));   /* a card that names a cladding profile (T&G, board and batten) picks it */
   try{ if(k==="carriage_arc"){ cfgPick(3,"2L1R"); window.__arc3=true; } else if(window.__arc3){ window.__arc3=false; if(S.doors===3&&S.split==="2L1R") cfgPick(4,"2L2R"); } }catch(e){}   /* Ryan 23 Nov: the single arc is a 3 door unit */
   try{ pairSync(); }catch(e){} rangeCards(); stepShow(3); };
 const _draw=draw; window.draw=draw=function(){ try{ ownDraw(); }catch(e){} try{ const ra=$("r_arch"); if(S.situations&&S.situations.arched_top&&ra&&ra.dataset.v==="door"){ ra.value="opening"; ra.dataset.v="opening"; } }catch(e){}   /* 23 Nov (Ryan): "remove cathedral from curved swing outs" - an arched top takes the arc per door off */

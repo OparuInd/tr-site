@@ -258,5 +258,51 @@
   },
   "c": "metal",
   "rep": "patina"
+ },
+ {
+  "k": "clad_h",
+  "n": "Clad — horizontal · plain",
+  "base": "slab",
+  "o": {
+   "lite_layout": "none"
+  },
+  "c": "h",
+  "rep": "cedar",
+  "cp": "ship",
+  "co": "H"
+ },
+ {
+  "k": "clad_v",
+  "n": "Clad — vertical · plain",
+  "base": "slab",
+  "o": {
+   "lite_layout": "none"
+  },
+  "c": "v",
+  "rep": "cedar",
+  "cp": "ship",
+  "co": "V"
+ },
+ {
+  "k": "clad_tg",
+  "n": "Clad — T&G",
+  "base": "slab",
+  "o": {
+   "lite_layout": "none"
+  },
+  "c": "v",
+  "rep": "walnut",
+  "cp": "tg"
+ },
+ {
+  "k": "clad_bb",
+  "n": "Clad — board and batten",
+  "base": "slab",
+  "o": {
+   "lite_layout": "none"
+  },
+  "c": "v",
+  "rep": "cedar",
+  "cp": "bb"
  }
 ]
